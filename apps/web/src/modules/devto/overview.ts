@@ -33,6 +33,7 @@ export type DevtoOverviewRow = {
   title: string;
   devtoSlug: string;
   devtoUrl: string;
+  coverUrl: string | null;
   publishedAt: string;
   editedAt: string | null;
   canonicalUrl: string | null;
@@ -90,6 +91,7 @@ export function toOverviewRow(
     title: article.title,
     devtoSlug: article.slug,
     devtoUrl: article.url,
+    coverUrl: article.cover_image,
     publishedAt: article.published_at,
     editedAt: article.edited_at,
     canonicalUrl: article.canonical_url,
@@ -107,7 +109,7 @@ export function toOverviewRow(
 }
 
 /**
- * Published Dev.to articles matched to local blogs for the admin page.
+ * Published Dev.to articles matched to local blogs for the admin page, newest first.
  * One Dev.to request + one DB pass.
  */
 export async function getDevtoOverview(payload: Payload): Promise<DevtoOverview> {
@@ -121,7 +123,9 @@ export async function getDevtoOverview(payload: Payload): Promise<DevtoOverview>
       canonicalOrigin: ctx.canonicalOrigin ?? null,
       siteUrl: getSiteUrl(),
     },
-    rows: articles.map((article) => toOverviewRow(ctx, planArticle(ctx, article, index), index)),
+    rows: [...articles]
+      .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
+      .map((article) => toOverviewRow(ctx, planArticle(ctx, article, index), index)),
     fetchedAt: new Date().toISOString(),
   };
 }
