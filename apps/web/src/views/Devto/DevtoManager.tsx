@@ -6,8 +6,10 @@ import { Button, Gutter, toast, useConfig } from "@payloadcms/ui";
 import type { ImportDevtoArticleResult } from "@/modules/devto/import-from-devto";
 import type { DevtoOverview, DevtoOverviewRow } from "@/modules/devto/overview";
 
-import { DevtoArticlesTable } from "./DevtoArticlesTable";
-import { Chip, adminFetch, inputStyle, mutedStyle, panelStyle } from "./devto-admin-ui";
+import { adminFetch } from "./devto-admin-ui";
+import { DevtoArticleRow } from "./DevtoArticleRow";
+import { DevtoToolbar, matchesFilter, type DevtoFilter } from "./DevtoToolbar";
+import styles from "./devto.module.css";
 
 /**
  * Returns a copy of `set` with `value` added or removed.
@@ -20,8 +22,8 @@ function toggled<T>(set: ReadonlySet<T>, value: T, on: boolean): Set<T> {
 }
 
 /**
- * Admin Dev.to page: every published Dev.to article next to its local blog,
- * with a per-article import and duplicate cleanup.
+ * Admin Dev.to page: every published Dev.to article, newest first, with a per-article
+ * import into the local blog and duplicate cleanup.
  */
 export function DevtoManager() {
   const { config } = useConfig();
@@ -30,6 +32,7 @@ export function DevtoManager() {
   const [overview, setOverview] = useState<DevtoOverview | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [filter, setFilter] = useState<DevtoFilter>("all");
   const [query, setQuery] = useState("");
   const [busyArticles, setBusyArticles] = useState<ReadonlySet<number>>(new Set());
   const [deletingBlogs, setDeletingBlogs] = useState<ReadonlySet<number>>(new Set());
@@ -109,18 +112,11 @@ export function DevtoManager() {
   if (!overview) {
     return (
       <Gutter>
-        <DevtoHeader />
-        <div style={{ ...panelStyle, padding: "2rem", textAlign: "center" }}>
-          {loadError ? (
-            <>
-              <p style={{ color: "var(--theme-error-500)", margin: 0 }}>{loadError}</p>
-              <Button buttonStyle="secondary" size="small" onClick={() => void loadOverview()}>
-                Retry
-              </Button>
-            </>
-          ) : (
-            <span style={{ opacity: 0.7 }}>Loading Dev.to articles…</span>
-          )}
+        <div className={styles.page}>
+          <DevtoHeader refreshing={refreshing} onRefresh={() => void loadOverview()} />
+          <div className={styles.empty}>
+            {loadError ? <LoadError message={loadError} /> : <p>Loading your articles…</p>}
+          </div>
         </div>
       </Gutter>
     );
@@ -128,102 +124,114 @@ export function DevtoManager() {
 
   const { rows, config: devtoConfig } = overview;
   const needle = query.trim().toLowerCase();
-  const visibleRows = needle
-    ? rows.filter(
-        (row) =>
-          row.title.toLowerCase().includes(needle) ||
-          row.devtoSlug.toLowerCase().includes(needle) ||
-          row.local?.slug.toLowerCase().includes(needle),
-      )
-    : rows;
+  const visibleRows = rows.filter(
+    (row) =>
+      matchesFilter(row, filter) &&
+      [row.title, row.devtoSlug, row.local?.slug ?? ""].some((text) =>
+        text.toLowerCase().includes(needle),
+      ),
+  );
 
   return (
     <Gutter>
-      <div style={{ paddingBottom: "3rem" }}>
-        <DevtoHeader />
+      <div className={styles.page}>
+        <DevtoHeader refreshing={refreshing} onRefresh={() => void loadOverview()} />
 
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "0.75rem",
-            marginBottom: "1rem",
-          }}
-        >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}>
-            <Chip tone="neutral">
-              @{overview.username} · {rows.length} articles
-            </Chip>
-            <Chip
-              tone={devtoConfig.hasApiKey ? "success" : "warning"}
-              title="DEV_TO_KEY — needed to fix Dev.to canonical URLs"
-            >
-              API key {devtoConfig.hasApiKey ? "set" : "missing"}
-            </Chip>
-            <Chip
-              tone={devtoConfig.canonicalOrigin ? "success" : "warning"}
-              title="Canonical URLs are written as {origin}/blogs/{slug}"
-            >
-              Canonical: {devtoConfig.canonicalOrigin ?? "off"}
-            </Chip>
-          </div>
+        {loadError ? <LoadError message={loadError} /> : null}
+        {devtoConfig.canonicalOrigin ? null : (
+          <p className={styles.notice}>
+            Importing works, but Dev.to canonical links won&apos;t be updated.{" "}
+            {devtoConfig.hasApiKey
+              ? "Set NEXT_PUBLIC_SITE_URL to your https site address."
+              : "Set DEV_TO_KEY."}
+          </p>
+        )}
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search title or slug…"
-              style={{ ...inputStyle, minWidth: "14rem" }}
-              data-test="devto-search"
-            />
-            <Button
-              buttonStyle="secondary"
-              size="small"
-              margin={false}
-              disabled={refreshing}
-              onClick={() => void loadOverview()}
-              extraButtonProps={{ "data-test": "devto-refresh" }}
-            >
-              {refreshing ? "Refreshing…" : "Refresh"}
-            </Button>
-          </div>
-        </div>
-
-        <DevtoArticlesTable
-          rows={visibleRows}
-          adminRoute={adminRoute}
-          busyIds={busyArticles}
-          deletingIds={deletingBlogs}
-          rowErrors={rowErrors}
-          onImport={(articleId) => void importArticle(articleId)}
-          onDeleteDuplicate={(blogId, slug) => void deleteDuplicate(blogId, slug)}
+        <DevtoToolbar
+          rows={rows}
+          filter={filter}
+          query={query}
+          onFilterChange={setFilter}
+          onQueryChange={setQuery}
         />
 
-        <p style={{ ...mutedStyle, marginTop: "0.75rem" }}>
-          Loaded {new Date(overview.fetchedAt).toLocaleTimeString()}
-        </p>
+        {visibleRows.length === 0 ? (
+          <div className={styles.empty}>
+            <p>{emptyMessage(filter, needle)}</p>
+          </div>
+        ) : (
+          <ul className={styles.list}>
+            {visibleRows.map((row) => (
+              <DevtoArticleRow
+                key={row.articleId}
+                row={row}
+                now={overview.fetchedAt}
+                adminRoute={adminRoute}
+                busy={busyArticles.has(row.articleId)}
+                deletingIds={deletingBlogs}
+                error={rowErrors[row.articleId]}
+                onImport={(articleId) => void importArticle(articleId)}
+                onDeleteDuplicate={(blogId, slug) => void deleteDuplicate(blogId, slug)}
+              />
+            ))}
+          </ul>
+        )}
       </div>
     </Gutter>
   );
 }
 
 /**
- * Page title + one-line explanation (shared by loading and loaded states).
+ * Explains an empty list for the active filter / search.
  */
-function DevtoHeader() {
+function emptyMessage(filter: DevtoFilter, needle: string): string {
+  if (needle) return `No articles match "${needle}".`;
+  if (filter === "new") return "Everything on Dev.to is already in your blog.";
+  if (filter === "attention") return "Nothing needs attention.";
+  return "No published articles on Dev.to yet.";
+}
+
+/**
+ * Inline failure message for the article list request.
+ */
+function LoadError({ message }: { message: string }) {
   return (
-    <header className="list-header" style={{ marginBottom: "1rem" }}>
-      <div className="list-header__content">
-        <div className="list-header__title-and-actions">
-          <h1 className="list-header__title">Dev.to</h1>
-        </div>
-        <p style={{ margin: "0.35rem 0 0", opacity: 0.75, maxWidth: "46rem" }}>
-          Every published Dev.to article and the blog it maps to here. Import or update one
-          article at a time.
-        </p>
+    <p role="alert" className={styles.error}>
+      {message}
+    </p>
+  );
+}
+
+/**
+ * Page title with the refresh and write actions.
+ */
+function DevtoHeader({ refreshing, onRefresh }: { refreshing: boolean; onRefresh: () => void }) {
+  return (
+    <header className={styles.header}>
+      <div>
+        <h1 className={styles.heading}>Dev.to</h1>
+        <p className={styles.subheading}>Write on Dev.to, then import it into your blog.</p>
+      </div>
+      <div className={styles.headerActions}>
+        <Button
+          buttonStyle="secondary"
+          margin={false}
+          disabled={refreshing}
+          onClick={onRefresh}
+          extraButtonProps={{ "data-test": "devto-refresh" }}
+        >
+          {refreshing ? "Refreshing…" : "Refresh"}
+        </Button>
+        <Button
+          el="anchor"
+          url="https://dev.to/new"
+          newTab
+          buttonStyle="secondary"
+          margin={false}
+          extraButtonProps={{ "data-test": "devto-write" }}
+        >
+          Write on Dev.to ↗
+        </Button>
       </div>
     </header>
   );

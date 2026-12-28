@@ -4,6 +4,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 
 import type { getContentEditorConfig } from "@/lib/content-editor-config";
 import {
+  freshDevtoUrl,
   normalizeDevtoTags,
   setDevtoCanonicalUrl,
   stripDevtoFrontmatter,
@@ -121,8 +122,7 @@ export function createDevtoSyncContext(payload: Payload, username?: string): Dev
   const apiKey = process.env.DEV_TO_KEY?.trim() || undefined;
   return {
     payload,
-    username:
-      username?.trim() || process.env.DEVTO_USERNAME?.trim() || DEFAULT_DEVTO_USERNAME,
+    username: username?.trim() || process.env.DEVTO_USERNAME?.trim() || DEFAULT_DEVTO_USERNAME,
     apiKey,
     canonicalOrigin: apiKey ? getCanonicalSiteUrl() : undefined,
     siteHost: bareHost(getSiteUrl()),
@@ -139,7 +139,7 @@ async function devtoFetch<T>(ctx: DevtoSyncContext, url: string): Promise<T> {
   };
   if (ctx.apiKey) headers["api-key"] = ctx.apiKey;
 
-  const res = await fetch(url, { headers, cache: "no-store" });
+  const res = await fetch(freshDevtoUrl(url), { headers, cache: "no-store" });
   if (!res.ok) {
     const body = await res.text();
     throw new Error(`Dev.to ${res.status} for ${url}: ${body.slice(0, 200)}`);
@@ -243,7 +243,10 @@ export async function loadBlogIndex(payload: Payload): Promise<BlogIndex> {
 /**
  * Extracts the blog slug when a canonical URL points at this site's `/blogs/{slug}`.
  */
-function siteSlugFromCanonical(canonicalUrl: string | null, siteHost: string | null): string | null {
+function siteSlugFromCanonical(
+  canonicalUrl: string | null,
+  siteHost: string | null,
+): string | null {
   if (!canonicalUrl || !siteHost || bareHost(canonicalUrl) !== siteHost) return null;
   const match = new URL(canonicalUrl).pathname.match(/^\/blogs\/([^/]+)\/?$/);
   return match ? decodeURIComponent(match[1]) : null;
@@ -289,8 +292,7 @@ export function planArticle(
     canonicalUrl: ctx.canonicalOrigin && owns ? `${ctx.canonicalOrigin}/blogs/${slug}` : null,
     canonicalForeign: !owns,
     seriesOutdated:
-      article.collection_id !== null &&
-      linkedSeries?.devtoCollectionId !== article.collection_id,
+      article.collection_id !== null && linkedSeries?.devtoCollectionId !== article.collection_id,
     duplicates: candidates.filter((blog) => blog !== existing),
   };
 }
@@ -435,7 +437,9 @@ async function syncCanonical(
   try {
     const article = await setDevtoCanonicalUrl(ctx.apiKey, detail.id, plan.canonicalUrl);
     if (normalizeUrl(article.canonical_url) !== plan.canonicalUrl) {
-      throw new Error("Dev.to kept its old value (front matter in the article body may override it)");
+      throw new Error(
+        "Dev.to kept its old value (front matter in the article body may override it)",
+      );
     }
     ctx.payload.logger.info(`  canonical → ${plan.canonicalUrl}`);
     return { canonical: "updated", canonicalUrl: plan.canonicalUrl };

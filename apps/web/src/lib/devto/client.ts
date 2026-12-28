@@ -52,6 +52,18 @@ export function requireDevtoApiKey(): string {
 }
 
 /**
+ * Adds a unique query param so Dev.to's CDN can't answer with a stale copy.
+ *
+ * Its edge cache ignores `no-cache` and was seen serving lists and articles over 12 hours
+ * old, which hid newly published posts. `cache: "no-store"` only skips Next's own cache.
+ */
+export function freshDevtoUrl(url: string): string {
+  const fresh = new URL(url);
+  fresh.searchParams.set("fresh", Date.now().toString());
+  return fresh.toString();
+}
+
+/**
  * Normalizes Dev.to `tag_list` which is sometimes a CSV string on list endpoints.
  */
 export function normalizeDevtoTags(tagList: string[] | string | null | undefined): string[] {
@@ -99,8 +111,11 @@ type DevtoRequestInit = {
  * Low-level authenticated Dev.to API request.
  */
 async function devtoRequest<T>(path: string, init: DevtoRequestInit): Promise<T> {
-  const res = await fetch(`https://dev.to/api${path}`, {
-    method: init.method ?? "GET",
+  const method = init.method ?? "GET";
+  const url = `https://dev.to/api${path}`;
+  const res = await fetch(method === "GET" ? freshDevtoUrl(url) : url, {
+    method,
+    cache: "no-store",
     headers: {
       Accept: "application/vnd.forem.api-v1+json",
       "Content-Type": "application/json",
@@ -112,7 +127,7 @@ async function devtoRequest<T>(path: string, init: DevtoRequestInit): Promise<T>
 
   if (!res.ok) {
     const body = await res.text();
-    throw new DevtoApiError(res.status, body, `${init.method ?? "GET"} ${path}`);
+    throw new DevtoApiError(res.status, body, `${method} ${path}`);
   }
 
   return res.json() as Promise<T>;
