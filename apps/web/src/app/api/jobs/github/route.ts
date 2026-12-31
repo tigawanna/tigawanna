@@ -1,5 +1,5 @@
-import { queueAndRunGithubMetadataSync } from "@/jobs/queue-and-run-metadata-sync";
-import { requirePayloadUser } from "@/jobs/require-payload-user";
+import { queueAndRunGithubMetadataSync } from "@/lib/payload/jobs/queue-and-run-metadata-sync";
+import { requirePayloadUser } from "@/lib/payload/jobs/require-payload-user";
 
 /**
  * Admin controls for GitHub job queues.

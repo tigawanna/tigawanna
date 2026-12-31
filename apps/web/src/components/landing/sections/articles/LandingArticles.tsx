@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "../../config/site";
 import { STATIC_ARTICLES } from "../../data/static";
-import { getLandingPostPreviews } from "@/data-access/blogs";
+import { getLandingPostPreviews } from "@/data-access-layer/blogs";
 import type { JournalPreviewItem } from "@/types/journals";
 import { ArticleCard } from "../../cards/ArticleCard";
 import { JournalCard } from "../../cards/JournalCard";
@@ -15,9 +15,7 @@ function BlogsHeader() {
     <div className="mx-auto mb-14 max-w-3xl text-center">
       <SectionEyebrow>Blogs</SectionEyebrow>
       <h2 className="landing-section-heading">Writing in public.</h2>
-      <p className="landing-section-lead">
-        A collection of my thoughts on the stuff I build with.
-      </p>
+      <p className="landing-section-lead">A collection of my thoughts on the stuff I build with.</p>
     </div>
   );
 }

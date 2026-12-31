@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getPublishedBlogsPage, BLOGS_PER_PAGE } from "@/data-access/blogs";
+import { getPublishedBlogsPage, BLOGS_PER_PAGE } from "@/data-access-layer/blogs";
 import { LandingFooter } from "@/components/landing/layout/LandingFooter";
 import { LandingNavbar } from "@/components/landing/layout/LandingNavbar";
 import { CollectionArchive } from "@/components/blogs/CollectionArchive";

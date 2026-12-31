@@ -2,8 +2,8 @@ import type { DefaultTypedEditorState } from "@payloadcms/richtext-lexical";
 import { getPayload } from "payload";
 import config from "@payload-config";
 
-import { getContentEditorConfig } from "@/lib/content-editor-config";
-import { markdownToLexicalWithCodeBlocks } from "@/lib/markdown-to-lexical";
+import { getContentEditorConfig } from "@/lib/payload/lexical/content-editor-config";
+import { markdownToLexicalWithCodeBlocks } from "@/lib/payload/lexical/markdown-to-lexical";
 
 /**
  * Rewrites relative README image paths to absolute raw.githubusercontent.com URLs.

@@ -1,4 +1,4 @@
-import { getPinnedRepos, getRecentRepos } from "@/data-access/landing";
+import { getPinnedRepos, getRecentRepos } from "@/data-access-layer/landing";
 import { Suspense, type ReactNode } from "react";
 import { PortfolioGridSkeleton } from "../../cards/PortfolioGridSkeleton";
 import { LandingSection, OrganicDivider, SectionEyebrow } from "../../primitives";

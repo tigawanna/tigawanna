@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 
-import { getCachedGithubLandingRepos } from "@/data-access/github-landing-repos";
+import { getCachedGithubLandingRepos } from "@/data-access-layer/github-landing-repos";
 import { LandingSection, OrganicDivider, SectionEyebrow } from "../../primitives";
 import { ProjectsSearchIsland } from "./ProjectsSearchIsland";
 

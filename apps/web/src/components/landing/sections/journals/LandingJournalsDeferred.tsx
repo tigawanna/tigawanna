@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getLandingTilPreviews } from "@/data-access/journals";
+import { getLandingTilPreviews } from "@/data-access-layer/journals";
 import { PortfolioGridSkeleton } from "../../cards/PortfolioGridSkeleton";
 import { LandingSection, OrganicDivider, SectionEyebrow } from "../../primitives";
 import { LandingJournals } from "./LandingJournals";

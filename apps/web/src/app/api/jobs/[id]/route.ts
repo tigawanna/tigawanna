@@ -1,5 +1,5 @@
-import { toJobListItem } from "@/jobs/job-list-item";
-import { requirePayloadUser } from "@/jobs/require-payload-user";
+import { toJobListItem } from "@/lib/payload/jobs/job-list-item";
+import { requirePayloadUser } from "@/lib/payload/jobs/require-payload-user";
 
 type RouteContext = {
   params: Promise<{ id: string }>;

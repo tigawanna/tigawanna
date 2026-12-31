@@ -2,7 +2,7 @@
 
 **Goal:** Readable, durable GitHub → Payload sync without handmade Turso retries or a giant sync function. **The queue owns pacing and isolation between repos.**
 
-**Docs:** see `apps/web/src/jobs/README.md` and [Payload Jobs](https://payloadcms.com/docs/jobs-queue/overview).
+**Docs:** see `apps/web/src/lib/payload/jobs/README.md` and [Payload Jobs](https://payloadcms.com/docs/jobs-queue/overview).
 
 ---
 
@@ -34,7 +34,7 @@
 ### 6. Cleanup + observability — ✅
 
 - Removed legacy `syncRepositoriesFromGithub` / `withDbRetry`
-- `apps/web/src/jobs/README.md`
+- `apps/web/src/lib/payload/jobs/README.md`
 
 ---
 

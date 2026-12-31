@@ -1,13 +1,9 @@
 import localFont from "next/font/local";
-import { Analytics } from '@vercel/analytics/next'
+import { Analytics } from "@vercel/analytics/next";
 
 import { Toaster } from "sonner";
-import {
-  siteSeoDescription,
-  siteSeoKeywords,
-  siteSeoTitle,
-} from "@repo/site-constants";
-import { getSiteUrl } from "@/lib/site-url";
+import { siteSeoDescription, siteSeoKeywords, siteSeoTitle } from "@repo/site-constants";
+import { getSiteUrl } from "@/utils/site-url";
 import "./styles.css";
 
 const spaceGrotesk = localFont({
@@ -47,5 +43,5 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         <Toaster position="bottom-right" richColors closeButton />
       </body>
     </html>
-  )
+  );
 }

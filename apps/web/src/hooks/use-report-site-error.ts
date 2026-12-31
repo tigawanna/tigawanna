@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { reportSiteError } from "@/actions/report-site-error";
+import { reportSiteError } from "@/modules/site-errors/report-site-error";
 
 const reportedStoragePrefix = "site-error-reported:";
 

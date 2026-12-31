@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { CenteredLoader } from "@/components/loading/CenteredLoader";
 import { RelatedPosts } from "@/components/blogs/RelatedPosts";
-import { getRelatedBlogs } from "@/data-access/blogs";
+import { getRelatedBlogs } from "@/data-access-layer/blogs";
 import type { ContentKind } from "@/types/journals";
 
 type RelatedBlogsSectionProps = {

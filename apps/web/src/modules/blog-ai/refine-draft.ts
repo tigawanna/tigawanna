@@ -2,9 +2,9 @@ import type { DefaultTypedEditorState } from "@payloadcms/richtext-lexical";
 import type { SanitizedConfig } from "payload";
 import { z } from "zod";
 
-import { getContentEditorConfig } from "@/lib/content-editor-config";
-import { lexicalToMarkdownWithBlocks } from "@/lib/lexical-to-markdown";
-import { markdownToLexicalWithCodeBlocks } from "@/lib/markdown-to-lexical";
+import { getContentEditorConfig } from "@/lib/payload/lexical/content-editor-config";
+import { lexicalToMarkdownWithBlocks } from "@/lib/payload/lexical/lexical-to-markdown";
+import { markdownToLexicalWithCodeBlocks } from "@/lib/payload/lexical/markdown-to-lexical";
 import {
   extractJsonObject,
   getDefaultOpenRouterModel,

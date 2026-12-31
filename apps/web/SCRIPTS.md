@@ -31,17 +31,17 @@ Prefix with `cd apps/web` (or use paths from the monorepo root).
 Safe to re-run; most are no-ops if the column/table already exists.
 
 ```bash
-node --experimental-strip-types ./src/seed/migrate-add-cover-url.ts
-node --experimental-strip-types ./src/seed/migrate-add-devto-article-id.ts
-node --experimental-strip-types ./src/seed/migrate-contact-messages.ts
-node --experimental-strip-types ./src/seed/migrate-repositories.ts
-node --experimental-strip-types ./src/seed/migrate-add-repository-category.ts
-node --experimental-strip-types ./src/seed/migrate-add-repository-monorepo.ts
-node --experimental-strip-types ./src/seed/migrate-add-repository-last-enriched-at.ts
-node --experimental-strip-types ./src/seed/migrate-add-payload-jobs-workflow-slug.ts
-node --experimental-strip-types ./src/seed/migrate-add-reset-password-requested-at.ts
-node --experimental-strip-types ./src/seed/migrate-journals-to-blogs.ts
-node --experimental-strip-types ./src/seed/migrate-add-series.ts   # file: or Turso (uses DATABASE_URL)
+node --experimental-strip-types ./src/lib/payload/seed/migrate-add-cover-url.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-add-devto-article-id.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-contact-messages.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-repositories.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-add-repository-category.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-add-repository-monorepo.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-add-repository-last-enriched-at.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-add-payload-jobs-workflow-slug.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-add-reset-password-requested-at.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-journals-to-blogs.ts
+node --experimental-strip-types ./src/lib/payload/seed/migrate-add-series.ts   # file: or Turso (uses DATABASE_URL)
 ```
 
 | File                                         | Purpose                                     |
@@ -61,11 +61,11 @@ node --experimental-strip-types ./src/seed/migrate-add-series.ts   # file: or Tu
 ### Seed / import / backfill (Payload `run`)
 
 ```bash
-cross-env NODE_OPTIONS=--no-deprecation payload run ./src/seed/seed-journals.ts
-cross-env NODE_OPTIONS=--no-deprecation payload run ./src/seed/import-devto.ts
-cross-env NODE_OPTIONS=--no-deprecation payload run ./src/seed/backfill-covers.ts
-cross-env NODE_OPTIONS=--no-deprecation payload run ./src/seed/test-email.ts
-cross-env NODE_OPTIONS=--no-deprecation TEST_EMAIL_MODE=forgot payload run ./src/seed/test-email.ts
+cross-env NODE_OPTIONS=--no-deprecation payload run ./src/lib/payload/seed/seed-journals.ts
+cross-env NODE_OPTIONS=--no-deprecation payload run ./src/lib/payload/seed/import-devto.ts
+cross-env NODE_OPTIONS=--no-deprecation payload run ./src/lib/payload/seed/backfill-covers.ts
+cross-env NODE_OPTIONS=--no-deprecation payload run ./src/lib/payload/seed/test-email.ts
+cross-env NODE_OPTIONS=--no-deprecation TEST_EMAIL_MODE=forgot payload run ./src/lib/payload/seed/test-email.ts
 ```
 
 | File                 | Purpose                                               |

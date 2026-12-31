@@ -5,15 +5,15 @@ import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
 
-import { Blogs } from "./collections/Blogs";
-import { devtoPublishWebhookEndpoint } from "./collections/Blogs/endpoints/devto-webhook";
-import { ContactMessages } from "./collections/ContactMessages";
-import { Media } from "./collections/Media";
-import { Repositories } from "./collections/Repositories";
-import { Series } from "./collections/Series";
-import { Users } from "./collections/Users";
-import { jobsConfig } from "./jobs";
-import { getSiteUrl } from "./lib/site-url";
+import { Blogs } from "./lib/payload/collections/Blogs";
+import { devtoPublishWebhookEndpoint } from "./lib/payload/collections/Blogs/endpoints/devto-webhook";
+import { ContactMessages } from "./lib/payload/collections/ContactMessages";
+import { Media } from "./lib/payload/collections/Media";
+import { Repositories } from "./lib/payload/collections/Repositories";
+import { Series } from "./lib/payload/collections/Series";
+import { Users } from "./lib/payload/collections/Users";
+import { jobsConfig } from "./lib/payload/jobs";
+import { getSiteUrl } from "./utils/site-url";
 import { telegramEmailAdapter } from "./lib/telegram/email-adapter";
 
 const filename = fileURLToPath(import.meta.url);
@@ -67,7 +67,7 @@ export default buildConfig({
       ],
       views: {
         devto: {
-          Component: "/views/Devto#DevtoView",
+          Component: "/lib/payload/views/Devto#DevtoView",
           path: "/devto",
           meta: {
             title: "Dev.to",
@@ -75,7 +75,7 @@ export default buildConfig({
           },
         },
         smartDraft: {
-          Component: "/views/AiDraft#AiDraftView",
+          Component: "/lib/payload/views/AiDraft#AiDraftView",
           path: "/smart-draft",
           meta: {
             title: "Smart draft",
@@ -83,7 +83,7 @@ export default buildConfig({
           },
         },
         jobsProgress: {
-          Component: "/views/JobsProgress#JobsProgressView",
+          Component: "/lib/payload/views/JobsProgress#JobsProgressView",
           path: "/jobs-progress",
           meta: {
             title: "Jobs progress",

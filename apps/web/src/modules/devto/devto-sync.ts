@@ -2,15 +2,15 @@ import type { Payload } from "payload";
 import { slugify } from "payload/shared";
 import { revalidatePath, revalidateTag } from "next/cache";
 
-import type { getContentEditorConfig } from "@/lib/content-editor-config";
+import type { getContentEditorConfig } from "@/lib/payload/lexical/content-editor-config";
 import {
   freshDevtoUrl,
   normalizeDevtoTags,
   setDevtoCanonicalUrl,
   stripDevtoFrontmatter,
 } from "@/lib/devto/client";
-import { markdownToLexicalWithCodeBlocks } from "@/lib/markdown-to-lexical";
-import { getCanonicalSiteUrl, getSiteUrl } from "@/lib/site-url";
+import { markdownToLexicalWithCodeBlocks } from "@/lib/payload/lexical/markdown-to-lexical";
+import { getCanonicalSiteUrl, getSiteUrl } from "@/utils/site-url";
 import type { Blog, Series as SeriesDoc } from "@/payload-types";
 
 /** Forem's max page size — one request covers most accounts. */

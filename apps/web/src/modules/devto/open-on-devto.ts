@@ -1,15 +1,15 @@
 import type { DefaultTypedEditorState } from "@payloadcms/richtext-lexical";
 import type { Payload, TypedUser } from "payload";
 
-import { getContentEditorConfig } from "@/lib/content-editor-config";
+import { getContentEditorConfig } from "@/lib/payload/lexical/content-editor-config";
 import {
   createDevtoArticle,
   getDevtoEditUrl,
   requireDevtoApiKey,
   updateDevtoArticle,
 } from "@/lib/devto/client";
-import { lexicalToMarkdownWithBlocks } from "@/lib/lexical-to-markdown";
-import { getBlogCanonicalUrl } from "@/lib/site-url";
+import { lexicalToMarkdownWithBlocks } from "@/lib/payload/lexical/lexical-to-markdown";
+import { getBlogCanonicalUrl } from "@/utils/site-url";
 import type { Blog } from "@/payload-types";
 
 export type OpenOnDevtoResult = {

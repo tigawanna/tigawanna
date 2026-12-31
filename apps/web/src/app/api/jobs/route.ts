@@ -1,8 +1,8 @@
 import type { Where } from "payload";
 
-import { toJobListItem } from "@/jobs/job-list-item";
-import { GITHUB_ENRICH_QUEUE, GITHUB_SYNC_QUEUE } from "@/jobs/queues";
-import { requirePayloadUser } from "@/jobs/require-payload-user";
+import { toJobListItem } from "@/lib/payload/jobs/job-list-item";
+import { GITHUB_ENRICH_QUEUE, GITHUB_SYNC_QUEUE } from "@/lib/payload/jobs/queues";
+import { requirePayloadUser } from "@/lib/payload/jobs/require-payload-user";
 
 const QUEUE_FILTERS = new Set(["all", "github", GITHUB_SYNC_QUEUE, GITHUB_ENRICH_QUEUE, "default"]);
 const DEFAULT_LIMIT = 60;

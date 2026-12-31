@@ -2,12 +2,12 @@ import { Suspense, ViewTransition } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Github, Globe } from "lucide-react";
-import { getCachedGithubRepoByName } from "@/data-access/github-landing-repos";
+import { getCachedGithubRepoByName } from "@/data-access-layer/github-landing-repos";
 import {
   getCachedProjectDetail,
   getCachedRepositoryByName,
   getRepositoryStaticParams,
-} from "@/data-access/repositories";
+} from "@/data-access-layer/repositories";
 import { LandingFooter } from "@/components/landing/layout/LandingFooter";
 import { LandingNavbar } from "@/components/landing/layout/LandingNavbar";
 import { LandingScrollFabDeferred } from "@/components/landing/layout/LandingScrollFabDeferred";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getPublishedJournalsPage, JOURNALS_PER_PAGE } from "@/data-access/journals";
+import { getPublishedJournalsPage, JOURNALS_PER_PAGE } from "@/data-access-layer/journals";
 import { LandingFooter } from "@/components/landing/layout/LandingFooter";
 import { LandingNavbar } from "@/components/landing/layout/LandingNavbar";
 import { CollectionArchive } from "@/components/blogs/CollectionArchive";

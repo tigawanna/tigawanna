@@ -1,13 +1,13 @@
 import type { Payload, TypedUser } from "payload";
 
-import { getContentEditorConfig } from "@/lib/content-editor-config";
+import { getContentEditorConfig } from "@/lib/payload/lexical/content-editor-config";
 import {
   fetchDevtoArticle,
   normalizeDevtoTags,
   requireDevtoApiKey,
   stripDevtoFrontmatter,
 } from "@/lib/devto/client";
-import { markdownToLexicalWithCodeBlocks } from "@/lib/markdown-to-lexical";
+import { markdownToLexicalWithCodeBlocks } from "@/lib/payload/lexical/markdown-to-lexical";
 
 export type SyncFromDevtoResult = {
   articleId: number;

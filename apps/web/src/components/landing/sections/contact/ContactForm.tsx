@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent, useTransition } from "react";
 import { toast } from "sonner";
-import { sendContactMessage } from "@/actions/contact";
+import { sendContactMessage } from "@/modules/contact/send-contact-message";
 import { contactFormSchema, type ContactFormValues } from "./contact-schema";
 
 const emptyValues: ContactFormValues = {

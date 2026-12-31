@@ -11,9 +11,9 @@ import type {
 } from "@payloadcms/richtext-lexical";
 import { connection } from "next/server";
 
-import { BannerBlock } from "@/blocks/Banner/Component";
-import { CodeBlock, type CodeBlockProps } from "@/blocks/Code/Component";
-import { MediaBlock } from "@/blocks/MediaBlock/Component";
+import { BannerBlock } from "@/lib/payload/blocks/Banner/Component";
+import { CodeBlock, type CodeBlockProps } from "@/lib/payload/blocks/Code/Component";
+import { MediaBlock } from "@/lib/payload/blocks/MediaBlock/Component";
 import { Callout } from "@/components/richtext/Callout";
 import {
   detectQuoteCallout,

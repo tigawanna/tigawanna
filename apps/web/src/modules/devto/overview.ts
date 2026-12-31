@@ -1,6 +1,6 @@
 import type { Payload } from "payload";
 
-import { getSiteUrl } from "@/lib/site-url";
+import { getSiteUrl } from "@/utils/site-url";
 import {
   canonicalOutdated,
   contentOutdated,

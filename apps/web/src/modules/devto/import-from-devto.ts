@@ -1,6 +1,6 @@
 import type { Payload } from "payload";
 
-import { getContentEditorConfig } from "@/lib/content-editor-config";
+import { getContentEditorConfig } from "@/lib/payload/lexical/content-editor-config";
 import {
   bustBlogCaches,
   createDevtoSyncContext,

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { getBlogSeriesNav } from "@/data-access/blogs";
+import { getBlogSeriesNav } from "@/data-access-layer/blogs";
 import { cn } from "@/lib/cn";
 
 type BlogSeriesNavProps = {

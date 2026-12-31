@@ -16,8 +16,8 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
-    "seed": "cross-env NODE_OPTIONS=--no-deprecation CI=1 payload run ./src/seed/seed-all.ts",
-    "sync:repositories": "cross-env NODE_OPTIONS=--no-deprecation payload run ./src/seed/sync-repositories.ts",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation CI=1 payload run ./src/lib/payload/seed/seed-all.ts",
+    "sync:repositories": "cross-env NODE_OPTIONS=--no-deprecation payload run ./src/lib/payload/seed/sync-repositories.ts",
     "test:e2e": "playwright test --config e2e/playwright.config.ts",
     "test:e2e:install": "playwright install chromium"
   },

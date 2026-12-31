@@ -1,7 +1,7 @@
 import { Suspense, ViewTransition } from "react";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { getBlogBySlug, getBlogStaticParams } from "@/data-access/blogs";
+import { getBlogBySlug, getBlogStaticParams } from "@/data-access-layer/blogs";
 import { ContentArticle } from "@/components/blogs/ContentArticle";
 import { ContentArticleSkeleton } from "@/components/blogs/ContentArticleSkeleton";
 import { RelatedBlogsSection } from "@/components/blogs/RelatedBlogsSection";

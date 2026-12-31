@@ -1,7 +1,7 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 
-import { queueAndRunGithubMetadataSync } from "@/jobs/queue-and-run-metadata-sync";
+import { queueAndRunGithubMetadataSync } from "@/lib/payload/jobs/queue-and-run-metadata-sync";
 
 /**
  * Returns whether the request carries a valid Vercel cron / manual bearer secret.
