@@ -10,12 +10,47 @@ Next.js App Router + Payload. Shared rules: root `AGENTS.md`. Payload: `../../.a
 
 # Layout (`src/`)
 
-- `app/` — Next routes only.
-- `lib/<package>/` — code tied to one dependency or external API. Only `cn.ts` sits loose.
-- `lib/payload/` — everything Payload: `access/`, `blocks/`, `collections/`, `fields/`, `jobs/`, `lexical/` (markdown ↔ Lexical), `seed/`, `views/` (admin screens).
-- `data-access-layer/` — cached server reads for pages.
-- `modules/<domain>/` — app business logic, including its server actions.
-- `components/<concern>/` — UI shared across routes. `hooks/` — shared hooks. `utils/` — generic helpers.
-- `payload.config.ts` and `payload-types.ts` stay at the root of `src/`.
+Every file belongs to a logical parent. Do not add a new top-level folder under `src/` — if nothing below fits, ask.
 
-Admin component paths are strings relative to `src/` (`/lib/payload/views/Devto#DevtoView`). After moving one, run `pnpm generate:importmap`.
+## Where does this file go?
+
+Take the first row that matches.
+
+| The code is…                                              | Put it in                                   |
+| --------------------------------------------------------- | ------------------------------------------- |
+| A route, layout, loading or error file, or an API route   | `app/`                                      |
+| UI used by one route                                      | that route's `_components/`                 |
+| Anything that configures or extends Payload               | `lib/payload/<folder>/`                     |
+| Shared code tied to one dependency or external API        | `lib/<that-lib>/` (e.g. `lib/telegram/`)    |
+| A cached server read used by pages                        | `data-access-layer/`                        |
+| Business logic for this app, including its server actions | `modules/<domain>/` (e.g. `modules/devto/`) |
+| shadcn generated UI                                       | `components/ui/` (generated files only)     |
+| UI shared across routes                                   | `components/<concern>/`                     |
+| A shared React hook                                       | `hooks/`                                    |
+| A generic helper with no app rules                        | `utils/`                                    |
+| A type that cannot be inferred                            | `types/` (sparingly)                        |
+| Shared CSS                                                | `styles/`                                   |
+
+## `lib/payload/`
+
+- `access/` — access control functions.
+- `blocks/` — Lexical blocks: `config.ts` plus the component that renders it.
+- `collections/` — collections with their own `components/`, `endpoints/` and `hooks/`.
+- `fields/` — reusable fields and editor setups.
+- `jobs/` — job tasks, workflows and queues.
+- `lexical/` — Markdown ↔ Lexical conversion.
+- `seed/` — seed, import and migration scripts.
+- `views/` — custom admin screens.
+
+## Rules
+
+- `app/` is for routes only. No business logic or shared code.
+- No loose files in `lib/` or `modules/`. `lib/cn.ts` is the only exception.
+- No `actions/`, `helpers/`, `common/`, `shared/` or `misc/` folders. A server action goes in the module it belongs to.
+- Start next to the code that uses it. Move it out when a second place needs it.
+- `payload.config.ts` and `payload-types.ts` (generated) stay at the root of `src/`.
+
+## When moving files
+
+- Admin component paths are strings relative to `src/` (`/lib/payload/views/Devto#DevtoView`), so the type check misses them. Update them, then run `pnpm generate:importmap`.
+- Seed scripts find `.env` and `payload.db` by relative path. Fix those if their folder depth changes.
