@@ -1,0 +1,33 @@
+---
+import { defineCreditElement } from "@tigawanna/credit/element";
+import { renderCreditHTML, resolveProps, type CreditProps } from "@tigawanna/credit/html";
+
+const {
+  position = "bottom-right",
+  label,
+  defaultOpen = false,
+  surface = "auto",
+} = Astro.props as CreditProps;
+
+const titleId = `tigawanna-credit-${Math.random().toString(36).slice(2, 9)}`;
+const html = renderCreditHTML({
+  ...resolveProps({ position, label, defaultOpen, surface }),
+  titleId,
+});
+---
+
+<tigawanna-credit
+  position={position}
+  label={label}
+  default-open={defaultOpen ? "" : undefined}
+  surface={surface}
+  data-tigawanna-credit=""
+  data-credit-title-id={titleId}
+  data-test="tigawanna-credit"
+  set:html={html}
+></tigawanna-credit>
+
+<script>
+  import { defineCreditElement } from "@tigawanna/credit/element";
+  defineCreditElement();
+</script>

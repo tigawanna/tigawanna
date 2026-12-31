@@ -24,7 +24,7 @@ function rebuildCss() {
 }
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: ["src/index.ts", "src/html.ts", "src/element.ts"],
   format: ["esm"],
   dts: true,
   clean: true,
@@ -36,6 +36,13 @@ export default defineConfig({
       const { ["./stylex.css"]: _stylex, ...rest } = exports;
       return {
         ...rest,
+        // Explicit framework entries. Solid/Svelte/Astro are shipped as source so
+        // the consumer's own compiler handles them (no framework runtime in dist).
+        "./react": "./dist/index.mjs",
+        "./solid": "./src/solid/index.tsx",
+        "./svelte": "./src/svelte/TigawannaCredit.svelte",
+        "./astro": "./src/astro/TigawannaCredit.astro",
+        "./package.json": "./package.json",
         "./styles.css": "./dist/styles.css",
       };
     },

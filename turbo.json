@@ -16,6 +16,7 @@
         "DATABASE_AUTH_TOKEN",
         "DATABASE_URL",
         "DEVTO_USERNAME",
+        "DEVTO_WEBHOOK_SECRET",
         "DEV_TO_KEY",
         "GH_PAT",
         "NEXT_PUBLIC_SITE_URL",

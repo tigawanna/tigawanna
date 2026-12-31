@@ -4,13 +4,17 @@
 
 ## Stack
 
-- React 19 + StyleX (`unplugin-stylex`, class prefix `twc`)
-- Library build via **tsdown** (`dts: true`, `isolatedDeclarations`)
-- Stories via Ladle
+- Framework-free core (`src/core`) + thin adapters: React 19 (`.`), Solid, Astro, Svelte, custom element
+- StyleX (`unplugin-stylex`, class prefix `twc`), light DOM only
+- Library build via **tsdown** (`dts: true`, `isolatedDeclarations`), multi-entry
+- Stories via Ladle; DOM tests via `node:test` + happy-dom
 
 ## Rules
 
+- One implementation of markup + behavior: `renderCreditHTML` / `upgradeCredit`. Adapters only bind props.
 - No design-system resets or global CSS. Published CSS is StyleX atomics only.
+- Keep the custom element in the light DOM so global atomics and host CSS variables cascade.
 - Host theming via CSS variables (`--primary`, `--card`, `--border`, …) with literal fallbacks.
-- Keep the public API small: `TigawannaCredit` + `creditProfile` + types.
-- After changes: `pnpm build` (runs attw) and smoke Ladle if UI moved.
+- Framework adapters ship as source; never import a framework runtime from the core.
+- Ladle's Vite config scopes Solid to `src/solid/**`, Svelte to `.svelte`, and React to everything else — keep those filters when adding stories.
+- After changes: `pnpm build` (attw), `pnpm test`, `pnpm check-types`, `pnpm check-types:solid`, `pnpm ladle:build`.

@@ -62,7 +62,7 @@ export async function importDevtoArticle(
     index,
     detail,
   });
-  bustBlogCaches();
+  bustBlogCaches(outcome.slug);
 
   const fresh = await loadBlogIndex(payload);
   const article = { ...detail, canonical_url: outcome.canonicalUrl };

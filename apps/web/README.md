@@ -32,6 +32,7 @@ One-off migrations / rare seed helpers: see **[SCRIPTS.md](./SCRIPTS.md)**.
 - Seed: `pnpm seed` (journals + Dev.to import + verify). Journals-only / Dev.to CLI / cover backfill: [SCRIPTS.md](./SCRIPTS.md)
 - Re-import published Dev.to posts anytime from Admin → **Blogs** → **Import from Dev.to** (optional `DEVTO_USERNAME`)
 - Dev.to workflow (posts): ⋯ menu **Publish to Dev.to** / **Sync from Dev.to** (also under Meta → Dev.to). Requires `DEV_TO_KEY` + site origin (`NEXT_PUBLIC_SITE_URL` or `VERCEL_URL`).
+- Publish webhook: `POST /api/webhooks/devto` imports an article right after the desktop editor publishes it. Set the same `DEVTO_WEBHOOK_SECRET` here and in the editor. Body `{ event, platform: "devto", article: { id } }`, headers `X-Publish-Timestamp` (Unix seconds) and `X-Publish-Signature` (`sha256=` + HMAC-SHA256 of `{timestamp}.{body}`).
 
 ## Notes
 

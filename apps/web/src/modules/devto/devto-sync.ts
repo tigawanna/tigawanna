@@ -37,7 +37,18 @@ export type DevtoListArticle = {
 
 export type DevtoArticleDetail = DevtoListArticle & {
   body_markdown: string;
+  user: { username: string };
 };
+
+/** Thrown when an article id belongs to another Dev.to account. */
+export class DevtoArticleAuthorError extends Error {
+  readonly status = 403;
+
+  constructor(articleId: number, username: string) {
+    super(`Dev.to article ${articleId} isn't by @${username}`);
+    this.name = "DevtoArticleAuthorError";
+  }
+}
 
 export type ExistingBlog = {
   id: Blog["id"];
@@ -169,13 +180,21 @@ export async function listPublishedArticles(ctx: DevtoSyncContext): Promise<Devt
 }
 
 /**
- * Loads one article including `body_markdown`.
+ * Loads one article including `body_markdown`. Throws when it's by another author, since any
+ * Dev.to article can be read by id.
  */
 export async function fetchArticleDetail(
   ctx: DevtoSyncContext,
   articleId: number,
 ): Promise<DevtoArticleDetail> {
-  return devtoFetch<DevtoArticleDetail>(ctx, `https://dev.to/api/articles/${articleId}`);
+  const detail = await devtoFetch<DevtoArticleDetail>(
+    ctx,
+    `https://dev.to/api/articles/${articleId}`,
+  );
+  if (detail.user.username.toLowerCase() !== ctx.username.toLowerCase()) {
+    throw new DevtoArticleAuthorError(articleId, ctx.username);
+  }
+  return detail;
 }
 
 /**
@@ -518,10 +537,17 @@ export async function importPlannedArticle(
 }
 
 /**
- * Busts Next.js blog list caches after imports.
+ * Busts Next.js blog caches after imports.
+ *
+ * Lists refresh in the background. The imported post's own page expires right away: its URL is
+ * already the Dev.to canonical, so a visit before the import may have cached "not found".
  */
-export function bustBlogCaches() {
+export function bustBlogCaches(importedSlug?: string) {
   try {
+    if (importedSlug) {
+      revalidateTag(`blog_${importedSlug}`, { expire: 0 });
+      revalidatePath(`/blogs/${importedSlug}`);
+    }
     revalidateTag("blogs", "max");
     revalidateTag("series", "max");
     revalidateTag("landing-posts", "max");

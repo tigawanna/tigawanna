@@ -6,6 +6,7 @@ import { fileURLToPath } from "url";
 import sharp from "sharp";
 
 import { Blogs } from "./collections/Blogs";
+import { devtoPublishWebhookEndpoint } from "./collections/Blogs/endpoints/devto-webhook";
 import { ContactMessages } from "./collections/ContactMessages";
 import { Media } from "./collections/Media";
 import { Repositories } from "./collections/Repositories";
@@ -93,6 +94,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Blogs, Series, ContactMessages, Repositories],
+  endpoints: [devtoPublishWebhookEndpoint],
   // GitHub sync jobs — run via `/api/payload-jobs/run` (no autoRun on Vercel).
   jobs: jobsConfig,
   // Auth / system mail (forgot password, etc.) → Telegram via @repo/telegram.
