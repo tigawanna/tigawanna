@@ -11,11 +11,7 @@ import {
   techChoices,
 } from "@repo/site-constants";
 import { AppConfig } from "../../src/components/landing/config/system";
-import {
-  STATIC_ARTICLES,
-  STATIC_LESSONS,
-  STATIC_PINNED_PROJECTS,
-} from "../../src/components/landing/data/static";
+import { STATIC_LESSONS, STATIC_PINNED_PROJECTS } from "../../src/components/landing/data/static";
 
 export const expected = {
   brand: siteConfig.brand,
@@ -47,7 +43,6 @@ export const expected = {
   /** Full ordered list for skills click/swipe-through coverage. */
   techChoices: techChoices.map((choice) => ({ id: choice.id, name: choice.name })),
   project: STATIC_PINNED_PROJECTS[0],
-  article: STATIC_ARTICLES[0],
   infoDiet: infoDietSources[0],
   lesson: STATIC_LESSONS[0],
   contactHeading: siteConfig.contactHeading,

@@ -16,16 +16,22 @@ import {
  * One file for the lower page so section 1–5 stay focused.
  */
 test.describe("06 blogs through contact", () => {
-  test("blogs section shows known writing", async ({ page }) => {
+  test("blogs section shows writing", async ({ page }) => {
     await openLandingAtHash(page, "blogs");
     await revealSection(page, "blogs");
 
-    const card = page
+    // The grid shows the newest CMS posts (or static Dev.to fallbacks), so don't pin a title.
+    const section = page.getByTestId("landing-blogs");
+    const card = section
       .getByTestId("journal-card")
-      .or(page.getByTestId("article-card"))
-      .filter({ hasText: expected.article.title })
+      .or(section.getByTestId("article-card"))
       .first();
-    await expect(card).toBeVisible();
+    await expect(card).toBeVisible({ timeout: 30_000 });
+    await expect(card.locator("h3").first()).toHaveText(/\S/);
+    await expect(card.getByRole("link").first()).toHaveAttribute(
+      "href",
+      /^(\/blogs\/|https:\/\/dev\.to\/)/,
+    );
 
     const seeMore = page.getByTestId("blogs-see-more");
     const href = await seeMore.getAttribute("href");
